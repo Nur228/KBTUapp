@@ -70,7 +70,7 @@ def _run(cfg, con, http, *msgs):
         for m in msgs:
             bot_groups._seen(con, m)  # as hear does, before the swear filter
             await bot_groups._group(cfg, http, con, m)
-        await tgc.settle()  # every job, the ones a job spawns too: never cut off by asyncio.run's end
+        await tgc.settle()  # jobs spawned by jobs too
     asyncio.run(go())
     return http.sent
 
